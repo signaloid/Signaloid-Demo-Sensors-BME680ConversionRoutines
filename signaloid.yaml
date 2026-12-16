@@ -1,10 +1,29 @@
 MinimumCore:
-      Microarchitecture: Athens
-      CorrelationTracking: Autocorrelation
-      MemorySize: 256000
-      Precision: 32
+    Microarchitecture: Jupiter
+    DependencyTracking: Advanced
+    MemorySize: 256000
+    Precision: 32
 
 TraceVariables:
-  - File: "main.c"
-    LineNumber: 149
-    Expression: "outputVariables[0:2]"
+    - File: "main.c"
+
+      LineNumber: 52
+
+      Expression: "outputVariables[0:2]"
+
+BenchmarkingVariables:
+    - VariableName: outputVariables[0]
+      VariableDescription: Temperature reading with uncertainty of BME680 sensor
+      OutputObject: Distribution
+      CommandLineArguments: -S 0
+    - VariableName: outputVariables[1]
+      VariableDescription: Pressure reading with uncertainty of BME680 sensor
+      OutputObject: Distribution
+      CommandLineArguments: -S 1
+    - VariableName: outputVariables[2]
+      VariableDescription: Humidity reading with uncertainty of BME680 sensor
+      OutputObject: Distribution
+      CommandLineArguments: -S 2
+
+BenchmarkingAllOutputs:
+    - CommandLineArguments: -S 3
